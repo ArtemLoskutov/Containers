@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loskutov-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: loskutov-app
+  template:
+    metadata:
+      labels:
+        app: loskutov-app
+    spec:
+      containers:
+        - name: fastapi
+          image: assist-py-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5466
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: loskutov-app-config
+            - secretRef:
+                name: loskutov-app-secret
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5466
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5466
+            initialDelaySeconds: 15
+            periodSeconds: 20
+

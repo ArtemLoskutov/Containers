@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loskutov-postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: loskutov-postgres
+  template:
+    metadata:
+      labels:
+        app: loskutov-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:18
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5432
+          envFrom:
+            - configMapRef:
+                name: loskutov-app-config
+            - secretRef:
+                name: loskutov-app-secret
+          volumeMounts:
+            - name: postgres-data
+              mountPath: /var/lib/postgresql
+      volumes:
+        - name: postgres-data
+          persistentVolumeClaim:
+            claimName: loskutov-postgres-pvc

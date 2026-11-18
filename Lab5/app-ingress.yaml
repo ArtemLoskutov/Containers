@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: loskutov-app-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: loskutov.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: loskutov-app
+                port:
+                  number: 8036

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loskutov-app-config
+data:
+  POSTGRES_HOST: "loskutov-postgres"
+  POSTGRES_DB: "assistant_466536"
+  POSTGRES_USER: "user_466536"
+  POSTGRES_PORT: "5466"
+  CACHE_TTL: "120"
+  APP_OWNER: "loskutov"
+  APP_PORT: "8036"
+  REDIS_URL: "redis://loskutov-redis:6406/0"
