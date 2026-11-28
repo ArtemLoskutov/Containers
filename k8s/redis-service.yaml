@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: loskutov-redis
+spec:
+  type: ClusterIP
+  selector:
+    app: loskutov-redis
+  ports:
+    - port: 6406
+      targetPort: 6379
+      protocol: TCP

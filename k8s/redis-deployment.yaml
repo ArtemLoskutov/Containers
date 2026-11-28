@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loskutov-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: loskutov-redis
+  template:
+    metadata:
+      labels:
+        app: loskutov-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 6379
+              protocol: TCP
