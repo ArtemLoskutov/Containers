@@ -21,7 +21,7 @@ spec:
               app: loskutov-app
       containers:
         - name: fastapi
-          image: ghcr.io/artemloskutov/containers: sha-c8f1add
+          image: ghcr.io/artemloskutov/containers:sha-c8f1add
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5466
