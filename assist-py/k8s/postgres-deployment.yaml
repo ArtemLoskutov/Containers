@@ -12,6 +12,8 @@ spec:
       labels:
         app: loskutov-postgres
     spec:
+      nodeSelector:
+        role: db
       containers:
         - name: postgres
           image: postgres:18

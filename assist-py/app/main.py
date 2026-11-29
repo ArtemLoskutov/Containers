@@ -61,6 +61,7 @@ async def root():
     return {
         "message": f"👋 Привет, {OWNER}!",
         "service": "personal-assistant",
+        "am i tired?": "absolutely",
         "version": "3.0",
         "endpoints": [
             "/me", "/notes", "/weather/{city}", "/secret/{key}",

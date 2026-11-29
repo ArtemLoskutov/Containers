@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: loskutov-app
 spec:
-  replicas: 1
+  replicas: 4
   selector:
     matchLabels:
       app: loskutov-app
@@ -12,10 +12,17 @@ spec:
       labels:
         app: loskutov-app
     spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: loskutov-app
       containers:
         - name: fastapi
-          image: assist-py-app:latest
-          imagePullPolicy: Never
+          image: ghcr.io/artemloskutov/containers:sha-10619c5
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5466
               protocol: TCP

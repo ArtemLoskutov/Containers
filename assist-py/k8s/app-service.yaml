@@ -11,3 +11,4 @@ spec:
       protocol: TCP
       port: 8036
       targetPort: 5466
+      nodePort: 30036
